@@ -13,6 +13,8 @@
 | CDN・Google Fonts | 同梱する(ライセンス確認必須)かシステムフォント。同梱するフォントは `shared/fonts/<id>/` を正本にし、使うツールの `assets/fonts/<id>/` にコピーして `assets/fonts/<id>/…` で読む(`scripts/fonts.py`。`../../shared/` は zip で壊れる) |
 | BroadcastChannel で別ページと同期 | 1ページ内で完結させる |
 
+設定の同期(OBS とブラウザの間)は、https で開いたときだけ出す追加機能。file:// では出さない。保存の決まりは [storage.md](storage.md)、同期の設計は [settings-sync.md](../architecture/settings-sync.md)。
+
 ## 2. OBS 前提のレイアウト
 
 - 画面は **1920x1080 固定のステージ** を作り、ウィンドウサイズに合わせて拡大縮小する
