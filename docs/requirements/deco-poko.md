@@ -68,4 +68,5 @@
   - 同期は pokonya の WebSocket(送るのは線の座標・色・太さだけで軽い)
   - 自分の線だけ戻すための操作ログ方式は 0.2.0 で無料版に入れた(段階 0)
   - 設計: `docs/architecture/deco-poko-collab.md`
+  - メッセージの共通形(将来は部屋ごとに 1 本の接続にまとめる): `docs/architecture/deco-poko-collab.md` §14
 - 一緒にデコるは 0.3.0 で 2 人、0.4.0 でホスト + ゲスト 3 人(人ごとの席、設計 §11)

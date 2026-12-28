@@ -686,3 +686,12 @@ pokonya は線を通さないので、守るのは「部屋の数」「接続の
 - 描き直し(collab.js): 取り消していない erase op の targets と erase op 自体を飛ばして描く(まとまりは区切らない)。なぞっている途中は、当たった自分の線を隠して描き直す。送ってから op が返るまでも隠し、10 秒返事が無ければ戻す(古いサーバーで `bad_message` になったときも同じ)
 - 古いクライアント(1.1.x 以前)は erase op を知らないので、部屋で誰かが線ごと消すと描き直しで止まる。本番はサーバー → プラス版の順に出し、読み込み直してもらう
 - 変更: pokonya `members/deco/room.py`(`_erase`、`Op.kind` に erase、`MAX_ERASE_TARGETS`)、poko-tools `tools/deco-poko/collab.js`(`erasable` / `previewErase` / `erase`、`rebuild` で erase を飛ばす)。無料版の WebRTC 方式(§12)でも同じ op の形を使う
+
+## 14. WebSocket メッセージの共通形(将来の 1 本化)— 2026-12-28 ぶらんち決定
+
+- WebSocket は、今はツールごとに別の接続のまま使う。将来は部屋ごとに 1 本へまとめる。そのためメッセージの形を全ツールで揃え、ツール名 `tool` を必ず入れる。
+- 正本: [wp-poko `docs/architecture/ws-message-envelope.md`](https://github.com/Pokkomyu/wp-poko/blob/main/docs/architecture/ws-message-envelope.md)。形・版の持ち方・ツール id の一覧はそちらに書く。
+- このツールの id は `deco-poko`。
+- v1(§5)・v2(§11.4)の実装とメッセージは今のまま変えない(`tool` なし、版は `auth` の `v`)。
+- 1 本にまとめる時に、全メッセージへ `tool: "deco-poko"` を足し、版を 1 つ上げる。古いクライアントは読めなくなるので、§11.4 と同じく版で切り分ける。
+- 無料版(§12)の扱いは未決。シグナリング WebSocket `/api/deco/signal` を 1 本化に含めるか、DataChannel の中身にも `tool` を入れるかは、無料版を実装する時に決める。
